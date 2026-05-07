@@ -4,7 +4,7 @@ BathroomApp is now an Expo app built for web first, with a direct path to mobile
 
 ## Priority Features Included
 
-- Email/password user accounts via Supabase Auth
+- Google sign-in via Supabase Auth
 - Add bathrooms
 - View bathrooms owned by the logged-in user
 - Web and mobile-ready codebase with Expo
@@ -24,8 +24,13 @@ npm install
 ## 2. Configure Supabase
 
 1. Create a Supabase project.
-2. In Supabase SQL Editor, run [supabase/schema.sql](supabase/schema.sql).
-3. Copy [.env.example](.env.example) to `.env` and fill values:
+2. Enable Google provider in Supabase Auth:
+	 - Auth -> Providers -> Google -> Enable
+	 - Add authorized redirect URLs for local and production, such as:
+		 - `http://localhost:8081`
+		 - your Vercel app URL
+3. In Supabase SQL Editor, run [supabase/schema.sql](supabase/schema.sql).
+4. Copy [.env.example](.env.example) to `.env` and fill values:
 
 ```env
 EXPO_PUBLIC_SUPABASE_URL=...
